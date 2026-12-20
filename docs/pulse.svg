@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title">
+<title id="title">Pulse • Voice and desktop control for Windows 11</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".25"><stop stop-color="#090f20"/><stop offset="1" stop-color="#103049"/></linearGradient>
+ <linearGradient id="signal"><stop stop-color="#618aff"/><stop offset=".54" stop-color="#5ef9ff"/><stop offset="1" stop-color="#65f8bc"/></linearGradient>
+</defs>
+<rect width="1200" height="320" rx="32" fill="url(#bg)"/>
+<g fill="none" stroke="url(#signal)" stroke-linecap="round" stroke-width="8">
+<path stroke="#739dff" d="M710 155v10"/>
+<path stroke="#739dff" d="M723 154v12"/>
+<path stroke="#739dff" d="M736 151v18"/>
+<path stroke="#739dff" d="M749 145v30"/>
+<path stroke="#739dff" d="M762 139v42"/>
+<path stroke="#739dff" d="M775 136v48"/>
+<path stroke="#739dff" d="M788 140v40"/>
+<path stroke="#739dff" d="M801 148v24"/>
+<path stroke="#739dff" d="M814 155v10"/>
+<path stroke="#739dff" d="M827 151v18"/>
+<path stroke="#739dff" d="M840 133v54"/>
+<path stroke="#739dff" d="M853 105v110"/>
+<path stroke="#5ef9ff" d="M866 81v158"/>
+<path stroke="#5ef9ff" d="M879 75v170"/>
+<path stroke="#5ef9ff" d="M892 93v134"/>
+<path stroke="#5ef9ff" d="M905 125v70"/>
+<path stroke="#5ef9ff" d="M918 151v18"/>
+<path stroke="#5ef9ff" d="M931 152v16"/>
+<path stroke="#5ef9ff" d="M944 125v70"/>
+<path stroke="#5ef9ff" d="M957 86v148"/>
+<path stroke="#5ef9ff" d="M970 58v204"/>
+<path stroke="#5ef9ff" d="M983 58v204"/>
+<path stroke="#5ef9ff" d="M996 84v152"/>
+<path stroke="#65f8bc" d="M1009 121v78"/>
+<path stroke="#65f8bc" d="M1022 148v24"/>
+<path stroke="#65f8bc" d="M1035 155v10"/>
+<path stroke="#65f8bc" d="M1048 144v32"/>
+<path stroke="#65f8bc" d="M1061 128v64"/>
+<path stroke="#65f8bc" d="M1074 119v82"/>
+<path stroke="#65f8bc" d="M1087 122v76"/>
+<path stroke="#65f8bc" d="M1100 132v56"/>
+<path stroke="#65f8bc" d="M1113 145v30"/>
+<path stroke="#65f8bc" d="M1126 152v16"/>
+<path stroke="#65f8bc" d="M1139 155v10"/>
+<path stroke="#65f8bc" d="M1152 154v12"/>
+</g>
+<g transform="translate(66 62)">
+<rect width="138" height="196" rx="66" fill="url(#signal)"/>
+<path d="M69 29v22 M0 114h40l16-31 21 64 20-53 10 20h31" fill="none" stroke="#0a1426" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f4faff">
+<text x="255" y="176" font-size="124" font-weight="700" letter-spacing="-6">Pulse</text>
+<text x="261" y="231" font-size="26" fill="#bde7f8">Voice control for Windows 11</text>
+</g></svg>

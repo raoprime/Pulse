@@ -1,21 +1,22 @@
 <div align="center">
 
-<img src="docs/live.png" width="500" alt="Pulse live voice overlay with cyan audio waves" />
+<img src="docs/pulse.svg" width="100%" alt="Pulse — Voice control for Windows 11" />
 
 # Pulse
 
-**A voice and keyboard assistant for Windows 11**
+**Ask questions, follow on-screen guidance and control Windows in English, Hindi or Hinglish.**
 
-Ask a question, get on-screen guidance, or let Pulse carry out a desktop task.
-
-![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=flat-square&logo=windows&logoColor=white)
+[![Windows checks](https://github.com/raoprime/Pulse/actions/workflows/windows.yml/badge.svg)](https://github.com/raoprime/Pulse/actions/workflows/windows.yml)
+[![Release](https://img.shields.io/github/v/release/raoprime/Pulse?color=0891b2)](https://github.com/raoprime/Pulse/releases/latest)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.3.0-0891b2?style=flat-square)
+
 ![Status](https://img.shields.io/badge/status-experimental-d97706?style=flat-square)
 
-[Quick start](#quick-start) · [हिन्दी गाइड](docs/HINDI.md) · [How it works](#how-it-works) · [Updates](UPDATES.md) · [Contributing](CONTRIBUTING.md)
+**[Download for Windows · Python required](https://github.com/raoprime/Pulse/releases/latest)** · [Quick start](#quick-start) · [हिन्दी गाइड](docs/HINDI.md) · [How it works](#how-it-works) · [Updates](UPDATES.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
+
+<p align="center"><img src="docs/live.png" width="500" alt="Pulse floating voice bar with cyan audio waves" /></p>
 
 ## Three ways to use Pulse
 
@@ -32,7 +33,9 @@ Pulse understands a range of English, Hindi and Hinglish commands. The floating 
 
 ## Quick start
 
-Use Windows 11 with Python 3.12 or newer, Tcl/Tk, Git and the Microsoft Edge WebView2 runtime. Run these commands in PowerShell from the downloaded repository folder.
+Download **Pulse-Windows-0.3.0.zip** from [Releases](https://github.com/raoprime/Pulse/releases/tag/v0.3.0) and extract it. Use Windows 11 with Python 3.12 or newer, Tcl/Tk and the Microsoft Edge WebView2 runtime. Open PowerShell in the folder containing `run.py`.
+
+Already using Pulse? See [update instructions](UPDATES.md) for the smaller update package.
 
 ```powershell
 py -3 -m venv .venv
@@ -73,3 +76,9 @@ Pulse stores configuration, credentials and task history under `%APPDATA%\Pulse`
 See [security guidance](SECURITY.md), [development and tests](CONTRIBUTING.md) and [update packaging](UPDATES.md).
 
 Pulse is an independent experimental project. It is not affiliated with OpenAI, Google or Microsoft.
+
+## Help improve Pulse
+
+If Pulse saved you a few clicks, a GitHub star helps others discover it. [Report a bug](https://github.com/raoprime/Pulse/issues/new/choose) with a sample command, Windows version and expected result. Replace private details with examples.
+
+Next areas for testing include noisy microphones, similar contact names and focus changes while typing. [See the release history](CHANGELOG.md).
