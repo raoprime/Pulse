@@ -105,7 +105,8 @@ def unpack(data, expected):
                 parts = name.split("/")
                 if (parts[0] not in {"pulse","static","skills","assets"} or len(parts)<2
                         or any(not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*", p)
-                               or p.endswith(".") or os.path.isreserved(p) for p in parts)
+                               or p.endswith(".") or (os.path.isreserved(p) if hasattr(os.path, "isreserved")
+                                                       else Path(p).is_reserved()) for p in parts)
                         or name.lower() in seen):
                     raise ValueError("Invalid or duplicate release path.")
                 seen.add(name.lower())

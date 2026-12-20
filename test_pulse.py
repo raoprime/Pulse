@@ -264,6 +264,7 @@ class Checks(unittest.TestCase):
     def test_files(self):
         with tempfile.TemporaryDirectory(dir=".") as folder:
             root = Path(folder).resolve()
+            self.enterContext(patch.object(Path, "home", return_value=root))
             src, dest = root/"a.txt", root/"b.txt"
             src.write_text("original")
             def run(cmd):
