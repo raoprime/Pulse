@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/static/liquid.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell" id="shell">
+    <!-- Solid Matte Base Sidebar (Content Layer — ZERO blur!) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="brand-btn" id="brandHomeBtn" title="Pulse">
+          <span class="icon-cap brand-cap">
+            <img src="/assets/logo_white.png" alt="Pulse" class="brand-logo logo-for-dark" />
+            <img src="/assets/logo_dark.png" alt="Pulse" class="brand-logo logo-for-light" />
+          </span>
+          <span class="brand-word">Pulse</span>
+        </button>
+        <div class="sidebar-top-actions">
+          <button class="icon-btn" id="collapseSidebarBtn" title="Close sidebar" aria-label="Close sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="4" fill="currentColor" fill-opacity="0.08"/>
+              <line x1="9" y1="4" x2="9" y2="20"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="newTaskBtn" title="New task" aria-label="New task">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hierarchical 18px-20px icons (stroke-width: 2) inside specular micro-capsules -->
+      <nav class="nav">
+        <button class="nav-item active" data-view="home">
+          <span class="icon-cap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3.5V5.5A2.5 2.5 0 0 1 6.5 3h12A2.5 2.5 0 0 1 21 5.5z" fill="currentColor" fill-opacity="0.14"/>
+            </svg>
+          </span>
+          <span>Assistant</span>
+        </button>
+        <button class="nav-item" data-view="models">
+          <span class="icon-cap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8.5" cy="15.5" r="4.5" fill="currentColor" fill-opacity="0.14"/>
+              <path d="M12 12l7.5-7.5M16.5 7.5 19 10"/>
+            </svg>
+          </span>
+          <span>Models &amp; keys</span>
+        </button>
+        <button class="nav-item" data-view="redirect">
+          <span class="icon-cap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 11V9a3 3 0 0 1 3-3h12"/>
+              <polyline points="16 3 19 6 16 9"/>
+              <path d="M20 13v2a3 3 0 0 1-3 3H5"/>
+              <polyline points="8 15 5 18 8 21"/>
+            </svg>
+          </span>
+          <span>Redirect</span>
+        </button>
+        <button class="nav-item" data-view="skills">
+          <span class="icon-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h18v14H3zM6 9l3 3-3 3m6 0h5"/></svg></span>
+          <span>Skills &amp; Debug</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="icon-cap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3.5" fill="currentColor" fill-opacity="0.18"/>
+              <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            </svg>
+          </span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">Recent</div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No recent tasks</div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="foot-status">
+          <span class="status-ring" id="sidebarDot"></span>
+          <span id="sidebarState">Ready</span>
+        </div>
+        <div class="foot-actions">
+          <button class="icon-btn" id="themeBtn" title="Switch theme" aria-label="Switch theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+              <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.16"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="quitBtn" title="Quit Pulse" aria-label="Quit Pulse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+              <line x1="12" y1="2" x2="12" y2="11"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Canvas (SOLID / MATTE Content Layer — #0A0A0C dark / #F5F5F7 light) -->
+    <main class="main">
+      <!-- Progressive Scroll-Edge Fade under Top Glass Header -->
+      <div class="scroll-edge scroll-edge-top" aria-hidden="true"></div>
+
+      <!-- FLOATING LIQUID GLASS LAYER #1: Top Header Pill Bar -->
+      <header class="topbar">
+        <div class="topbar-cluster hig-glass">
+          <button class="icon-btn hidden" id="expandSidebarBtn" title="Open sidebar" aria-label="Open sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="4"/>
+              <line x1="9" y1="4" x2="9" y2="20"/>
+            </svg>
+          </button>
+
+          <div class="popover-anchor" id="modelPopoverAnchor">
+            <button type="button" class="model-trigger" id="modelMenuBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span id="modelMenuLabel">Select model</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="popover hig-glass-popover hidden" id="modelPopover" role="listbox">
+              <div class="popover-head">
+                <span>Available models</span>
+                <button type="button" class="popover-link" id="popoverScanBtn">Refresh</button>
+              </div>
+              <div class="popover-list" id="modelPopoverList"></div>
+            </div>
+          </div>
+          <span class="quiet-meta" id="poolMeta"></span>
+        </div>
+
+        <div class="topbar-cluster hig-glass">
+          <button class="btn-ghost" id="pillToggleBtn">Show pill</button>
+          <button class="btn-power" id="powerBtn">
+            <span class="pwr-dot"></span>
+            <span id="powerBtnLabel">Start</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: ASSISTANT -->
+      <section class="view active" id="view-home">
+        <div class="home-stage" id="homeStage">
+          <div class="chat-scroll" id="chatScroll">
+            <div class="thread" id="thread"></div>
+          </div>
+
+          <div class="hero-block" id="emptyHero">
+            <div class="hero-mark">
+              <img src="/assets/logo_white.png" alt="Pulse" class="hero-logo logo-for-dark" />
+              <img src="/assets/logo_dark.png" alt="Pulse" class="hero-logo logo-for-light" />
+            </div>
+            <h1>What should we do?</h1>
+            <p class="hero-sub">Speak or type a task — Pulse sees your screen when allowed and acts step by step.</p>
+          </div>
+
+          <!-- Approval Bar (floating above composer only when needed) -->
+          <div class="inline-notice hig-glass-popover hidden" id="approvalBar">
+            <span id="approvalText">Confirm this action</span>
+            <div class="inline-notice-actions">
+              <button class="btn-ghost" id="denyBtn">Deny</button>
+              <button class="btn-solid" id="approveBtn">Allow</button>
+            </div>
+          </div>
+
+          <!-- Progressive Scroll-Edge Fade above Bottom Glass Dock -->
+          <div class="scroll-edge scroll-edge-bot" aria-hidden="true"></div>
+
+          <!-- FLOATING LIQUID GLASS LAYER #2: Bottom Composer Dock -->
+          <div class="composer-wrap">
+            <form class="composer hig-glass" id="composerForm">
+              <textarea
+                id="composerInput"
+                rows="1"
+                autocomplete="off"
+                placeholder="Ask or tell Pulse what to do…"
+              ></textarea>
+              <div class="composer-bar">
+                <div class="composer-left">
+                  <button type="button" class="chip-toggle" id="screenBtn" title="Toggle screen watching">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="4" width="19" height="13" rx="3" fill="currentColor" fill-opacity="0.12"/>
+                      <line x1="8" y1="20.5" x2="16" y2="20.5"/>
+                    </svg>
+                    <span id="screenBtnLabel">Screen</span>
+                  </button>
+
+                  <div class="seg-mode" id="modeSegmented" role="radiogroup" aria-label="Mode">
+                    <button type="button" class="seg-btn active" data-mode="act">Act</button>
+                    <button type="button" class="seg-btn" data-mode="guide">Guide</button>
+                    <button type="button" class="seg-btn" data-mode="ask">Ask</button>
+                  </div>
+                </div>
+
+                <div class="composer-right">
+                  <button type="button" class="voice-btn" id="micBtn" title="Toggle live voice" aria-label="Live voice">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" fill="currentColor" fill-opacity="0.18"/>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                      <line x1="12" y1="19" x2="12" y2="22"/>
+                    </svg>
+                  </button>
+
+                  <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+                    <svg id="sendIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="19" x2="12" y2="5"/>
+                      <polyline points="5.5 11.5 12 5 18.5 11.5"/>
+                    </svg>
+                    <svg id="stopIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="suggestions" id="suggestionsRow">
+              <button class="suggestion" data-prompt="Open YouTube">Open YouTube</button>
+              <button class="suggestion" data-prompt="Open Notepad and write quick notes">Open Notepad &amp; write notes</button>
+              <button class="suggestion" data-prompt="Describe what is on my screen">Check my screen</button>
+              <button class="suggestion" data-prompt="Close Notepad">Close Notepad</button>
+            </div>
+            <div class="composer-hint" id="composerHint">Double-tap Esc stops immediately · Screen frames stream only when enabled</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MODELS & KEYS (Matte Content Layer — ZERO blur!) -->
+      <section class="view" id="view-models">
+        <div class="settings-page">
+          <div class="page-title-row">
+            <div>
+              <h2>Models &amp; keys</h2>
+              <p class="page-desc">Connect your API keys and keep only fast, working models active.</p>
+            </div>
+            <button class="btn-outline" id="scanPoolBtn">Scan pool</button>
+          </div>
+
+          <div class="group-title">Active model pool</div>
+          <div class="group-card" id="poolList">
+            <div class="group-empty">No scan yet. Click Scan pool to test available models.</div>
+          </div>
+
+          <details class="excluded-box hidden" id="excludedBox">
+            <summary id="excludedSummary">Excluded models</summary>
+            <div class="group-card" id="excludedList"></div>
+          </details>
+
+          <div class="group-title" style="margin-top:28px;">Providers</div>
+          <div class="group-card" id="providersList"></div>
+
+          <details class="add-box">
+            <summary>Add custom provider</summary>
+            <form id="addProviderForm" class="group-card form-card">
+              <div class="form-grid">
+                <input type="text" id="newProvId" placeholder="ID (e.g. my-proxy)" required />
+                <input type="text" id="newProvName" placeholder="Display name" required />
+                <select class="ui-select" id="newProvKind">
+                  <option value="openai">OpenAI-compatible</option>
+                  <option value="google">Google Gemini</option>
+                  <option value="anthropic">Anthropic</option>
+                </select>
+                <input type="text" id="newProvUrl" placeholder="Base URL" required />
+                <input type="password" id="newProvKey" placeholder="API key" />
+                <button type="submit" class="btn-solid">Add provider</button>
+              </div>
+            </form>
+          </details>
+        </div>
+      </section>
+
+      <!-- VIEW 3: REDIRECT (Matte Content Layer — ZERO blur!) -->
+      <section class="view" id="view-redirect">
+        <div class="settings-page">
+          <div class="page-title-row">
+            <div>
+              <h2>API redirect &amp; backup</h2>
+              <p class="page-desc">Automatically route or fail over requests to another key, endpoint, or model.</p>
+            </div>
+            <button type="button" class="switch" id="redirectToggleSwitch" role="switch" aria-checked="false" aria-label="Enable API redirect"></button>
+          </div>
+
+          <div class="group-card" id="rulesList"></div>
+
+          <div class="group-title" style="margin-top:24px;">New rule</div>
+          <form id="ruleForm" class="group-card form-card">
+            <div class="form-grid">
+              <input type="text" id="ruleName" placeholder="Rule name" required />
+              <select class="ui-select" id="ruleMode">
+                <option value="redirect">Always redirect</option>
+                <option value="fallback">Backup on error</option>
+              </select>
+              <select class="ui-select" id="ruleMatchProvider"></select>
+              <input type="text" id="ruleMatchModel" placeholder="Match model (optional)" />
+              <select class="ui-select" id="ruleTargetProvider"></select>
+              <input type="text" id="ruleTargetUrl" placeholder="Target URL override (optional)" />
+              <input type="text" id="ruleTargetModel" placeholder="Target model (optional)" />
+              <input type="password" id="ruleTargetKey" placeholder="Target API key (optional)" />
+            </div>
+            <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn-solid">Add rule</button>
+            </div>
+          </form>
+
+          <div class="proxy-line">
+            <span>Local proxy</span>
+            <code id="proxyUrlText">http://127.0.0.1:8765/v1</code>
+            <button type="button" class="popover-link" id="copyProxyBtn">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SETTINGS (Matte Content Layer — ZERO blur!) -->
+      <section class="view" id="view-skills">
+        <div class="settings-page">
+          <h2>Live step debugger</h2>
+          <p class="page-desc">Latest events first · Last 60 events in this session</p>
+          <div class="group-card" id="stepTrace" role="log">Waiting for a task…</div>
+          <div class="group-title">Installed skills</div>
+          <div class="group-card" id="skillList"></div>
+        </div>
+      </section>
+      <section class="view" id="view-settings">
+        <div class="settings-page">
+          <h2>Settings</h2>
+          <div class="s-row s-row-col">
+            <div class="s-title" id="updateTitle">Pulse updates</div>
+            <div class="s-desc" role="status" id="updateStatus">Check for a newer version of Pulse.</div>
+            <div>
+              <button class="btn-outline" id="checkUpdateBtn">Check for updates</button>
+              <button class="btn-outline" id="installUpdateBtn" hidden>Install on restart</button>
+              <button class="btn-outline" id="rollbackBtn" hidden>Restore previous version</button>
+            </div>
+          </div>
+          <p class="page-desc" style="margin-bottom:22px;">Tune appearance, voice, shortcuts, and desktop behavior.</p>
+
+          <div class="group-title">General</div>
+          <div class="group-card">
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Appearance</div>
+                <div class="s-desc">Switch between solid obsidian dark and crisp light canvas</div>
+              </div>
+              <select class="ui-select compact" id="themeSelect">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Auto-start floating pill</div>
+                <div class="s-desc">Open ready with live mic the moment Pulse launches</div>
+              </div>
+              <button type="button" class="switch" id="launchPillSwitch" role="switch" aria-checked="true" aria-label="Auto-start floating pill"></button>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Global hotkey</div>
+                <div class="s-desc hidden" id="hotkeyHint"></div>
+              </div>
+              <select class="ui-select compact" id="hotkeySelect">
+                <option value="alt+shift+space">Alt + Shift + Space</option>
+                <option value="ctrl+space">Ctrl + Space</option>
+                <option value="ctrl+shift+space">Ctrl + Shift + Space</option>
+                <option value="alt+space">Alt + Space</option>
+                <option value="ctrl+alt+p">Ctrl + Alt + P</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="group-title" style="margin-top:24px;">Notch &amp; Waves</div>
+          <div class="group-card">
+            <div class="preview-panel">
+              <div class="preview-frame" id="notchPreviewFrame">
+                <img id="notchPreviewImg" alt="Notch live preview" />
+              </div>
+              <div class="preview-toolbar">
+                <div class="preview-modes" id="previewModeTabs" role="tablist" aria-label="Preview mode">
+                  <button type="button" class="pv-tab" data-pmode="tucked">Lip</button>
+                  <button type="button" class="pv-tab" data-pmode="idle">Ask Pulse</button>
+                  <button type="button" class="pv-tab active" data-pmode="live">Live</button>
+                  <button type="button" class="pv-tab" data-pmode="caption">Caption</button>
+                </div>
+                <div class="preview-bgs" id="previewBgDots" aria-label="Preview background">
+                  <button type="button" class="pv-bg active" data-pbg="color" title="Colorful wallpaper" aria-label="Color background"></button>
+                  <button type="button" class="pv-bg" data-pbg="dark" title="Dark wallpaper" aria-label="Dark background"></button>
+                  <button type="button" class="pv-bg" data-pbg="light" title="Light wallpaper" aria-label="Light background"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Wave color</div>
+                <div class="s-desc" id="waveThemeDesc">Ocean — soft sky-blue waves beside your logo</div>
+              </div>
+              <div class="swatch-row" id="waveThemeSwatches" role="radiogroup" aria-label="Wave color">
+                <button type="button" class="wave-swatch active" data-wave="cyan" title="Ocean" aria-label="Ocean"></button>
+                <button type="button" class="wave-swatch" data-wave="silver" title="Silver" aria-label="Silver"></button>
+                <button type="button" class="wave-swatch" data-wave="warm" title="Amber" aria-label="Amber"></button>
+                <button type="button" class="wave-swatch" data-wave="aurora" title="Aurora" aria-label="Aurora"></button>
+                <button type="button" class="wave-swatch" data-wave="rose" title="Coral" aria-label="Coral"></button>
+              </div>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Wave animation style</div>
+                <div class="s-desc">How your voice flows between the logo and mic orb</div>
+              </div>
+              <select class="ui-select compact" id="waveStyleSelect">
+                <option value="ribbon">Smooth ribbons</option>
+                <option value="bars">Equalizer bars</option>
+                <option value="pulse">Energy pulse</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Side edge curve</div>
+                <div class="s-desc">Shape of the sides pouring down from the top edge</div>
+              </div>
+              <select class="ui-select compact" id="edgeStyleSelect">
+                <option value="swept">Swept taper</option>
+                <option value="smooth">Classic curve</option>
+                <option value="pill">Floating pill</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Expanded notch size</div>
+                <div class="s-desc">Overall width and height when hovering or speaking</div>
+              </div>
+              <select class="ui-select compact" id="notchSizeSelect">
+                <option value="compact">Compact</option>
+                <option value="standard">Standard</option>
+                <option value="wide">Wide</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Top lip curve &amp; size</div>
+                <div class="s-desc">How curved the resting lip peeks down from the top edge</div>
+              </div>
+              <select class="ui-select compact" id="lipCurveSelect">
+                <option value="compact">Compact</option>
+                <option value="curvy">Curvy (Default)</option>
+                <option value="wide">Wide</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Glass opacity</div>
+                <div class="s-desc" id="opacityDesc">96%</div>
+              </div>
+              <input type="range" class="ui-range" id="opacityRange" min="86" max="100" step="1" value="96" aria-label="Glass opacity" />
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Auto-hide delay</div>
+                <div class="s-desc">Slip back up into the top edge after being quiet</div>
+              </div>
+              <select class="ui-select compact" id="autoHideSelect">
+                <option value="2">2 seconds</option>
+                <option value="3.2">3.2 seconds</option>
+                <option value="5">5 seconds</option>
+                <option value="0">Keep open</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Notch pop sound</div>
+                <div class="s-desc">Soft muted pop when dropping down or tucking up</div>
+              </div>
+              <button type="button" class="switch" id="notchSoundSwitch" role="switch" aria-checked="true" aria-label="Notch pop sound"></button>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Preview live waves</div>
+                <div class="s-desc">Briefly open the top notch with your chosen style and color</div>
+              </div>
+              <button type="button" class="btn-outline" id="previewWavesBtn">Preview</button>
+            </div>
+          </div>
+
+          <div class="group-title" style="margin-top:24px;">Performance &amp; Voice</div>
+          <div class="group-card">
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Model speed</div>
+                <div class="s-desc">Fast skips long hidden thinking so actions execute immediately</div>
+              </div>
+              <select class="ui-select compact" id="modelSpeedSelect">
+                <option value="fast">Fast</option>
+                <option value="balanced">Balanced</option>
+                <option value="deep">Deep</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Mouse speed</div>
+              </div>
+              <select class="ui-select compact" id="mouseSpeedSelect">
+                <option value="fast">Fast</option>
+                <option value="default">Default</option>
+                <option value="slow">Slow</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Voice</div>
+                <div class="s-desc" id="micDesc">Default microphone</div>
+              </div>
+              <select class="ui-select compact" id="voiceSelect">
+                <option value="Kore">Kore</option>
+                <option value="Aoede">Aoede</option>
+                <option value="Puck">Puck</option>
+                <option value="Charon">Charon</option>
+                <option value="Zephyr">Zephyr</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Voice replies</div>
+                <div class="s-desc">Speak short answers out loud after completing tasks</div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn-outline btn-xs" id="testVoiceBtn">Test</button>
+                <button type="button" class="switch" id="voiceRepliesSwitch" role="switch" aria-checked="true" aria-label="Voice replies"></button>
+              </div>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Sound effects</div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn-outline btn-xs" id="testSoundBtn">Test</button>
+                <button type="button" class="switch" id="soundToggleSwitch" role="switch" aria-checked="true" aria-label="Sound effects"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-title" style="margin-top:24px;">Safety &amp; Memory</div>
+          <div class="group-card">
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Screen access</div>
+              </div>
+              <select class="ui-select compact" id="screenPermSelect">
+                <option value="ask">Ask every session</option>
+                <option value="always">Always allow</option>
+              </select>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Dry run</div>
+                <div class="s-desc">Preview planned actions without clicking or typing</div>
+              </div>
+              <button type="button" class="switch" id="dryRunSwitch" role="switch" aria-checked="false" aria-label="Dry run"></button>
+            </div>
+
+            <div class="s-row s-row-col">
+              <div class="s-title">Custom instructions</div>
+              <textarea id="instructionsInput" rows="3" placeholder="Reply briefly in Hinglish. Ask before closing browser tabs."></textarea>
+              <div>
+                <button class="btn-outline" id="saveInstructionsBtn">Save instructions</button>
+              </div>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Task memory</div>
+                <div class="s-desc" id="tasksDesc">0 saved tasks</div>
+              </div>
+              <button class="btn-outline" id="clearTasksBtn">Clear all</button>
+            </div>
+
+            <div class="s-row">
+              <div class="s-copy">
+                <div class="s-title">Quit Pulse</div>
+                <div class="s-desc">Stops background stream, mic, hotkey, and pill immediately</div>
+              </div>
+              <button class="btn-danger" id="settingsQuitBtn">Quit</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast hig-glass-popover hidden" id="toast"></div>
+  <script src="/static/fluid.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

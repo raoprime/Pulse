@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   APPLE HIG "LIQUID GLASS" DESIGN TOKENS (iOS 26 / WWDC25 Standard)
+   Strict Layer Separation:
+     - Content Layer (Base): SOLID / MATTE (#0A0A0C dark / #F5F5F7 light)
+     - Control Layer (Floating): Liquid Glass ONLY on top bar, bottom dock,
+       popovers & modals (max 2 live backdrop-filter blur layers per viewport)
+   Zero glass-on-glass · Zero ambient blur loops · GPU transform/opacity ONLY
+   Concentric Curvature: Outer Radius = Inner Radius + Padding
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="dark"] {
+  /* Content Layer (Base — crisp solid/matte, zero blur) */
+  --bg-base: #0A0A0C;
+  --bg-sidebar: #111114;
+  --bg-surface: #141418;
+  --bg-surface-elevated: #1A1A1F;
+  --bg-input: #1E1E24;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --text: #F5F5F7;
+  --text-2: #A1A1AA;
+  --muted: #6E6E77;
+
+  /* Floating Liquid Glass Material (Control Layer ONLY) */
+  --glass-bg: rgba(255, 255, 255, 0.10);
+  --glass-bg-popover: rgba(28, 28, 34, 0.78);
+  --glass-filter: blur(20px) saturate(190%);
+  --glass-rim:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.28);
+  --glass-rim-bright:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.54),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.16),
+    0 8px 32px rgba(0, 0, 0, 0.30);
+
+  /* Micro-capsule icon housing */
+  --icon-cap-bg: rgba(255, 255, 255, 0.10);
+  --icon-cap-bg-active: rgba(255, 255, 255, 0.18);
+  --icon-cap-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.36);
+
+  /* Controls & accents */
+  --pill-bg: rgba(255, 255, 255, 0.12);
+  --pill-hover: rgba(255, 255, 255, 0.18);
+  --solid-bg: #F5F5F7;
+  --solid-fg: #0A0A0C;
+  --solid-hover: #E4E4E7;
+  --accent: #5AC8FA;
+  --ok: #30D158;
+  --danger: #FF6961;
+  --switch-off: rgba(255, 255, 255, 0.16);
+  --switch-on: #F5F5F7;
+  --switch-knob-on: #0A0A0C;
+  --user-bubble: #1C1C22;
+  --scroll-fade-top: linear-gradient(to bottom, #0A0A0C 0%, rgba(10, 10, 12, 0.72) 55%, rgba(10, 10, 12, 0) 100%);
+  --scroll-fade-bot: linear-gradient(to top, #0A0A0C 0%, rgba(10, 10, 12, 0.76) 55%, rgba(10, 10, 12, 0) 100%);
+
+  /* Concentric Radii System (Outer = Inner + Padding) */
+  --r-inner-sm: 10px;
+  --r-inner-md: 14px;
+  --r-inner-btn: 18px;
+  --r-composer: 28px;   /* 18px inner btn + 10px padding */
+  --r-popover: 18px;    /* 12px inner row + 6px padding */
+  --r-seg-outer: 17px;  /* 14px inner pill + 3px padding */
+  --r-card: 18px;
+}
+
+[data-theme="light"] {
+  --bg-base: #F5F5F7;
+  --bg-sidebar: #EBEBEF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-input: #F2F2F5;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.14);
+
+  --text: #1D1D1F;
+  --text-2: #515158;
+  --muted: #86868B;
+
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-popover: rgba(255, 255, 255, 0.86);
+  --glass-filter: blur(20px) saturate(190%);
+  --glass-rim:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.10);
+  --glass-rim-bright:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.13);
+
+  --icon-cap-bg: rgba(0, 0, 0, 0.055);
+  --icon-cap-bg-active: rgba(255, 255, 255, 0.95);
+  --icon-cap-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  --pill-bg: rgba(0, 0, 0, 0.05);
+  --pill-hover: rgba(0, 0, 0, 0.09);
+  --solid-bg: #1D1D1F;
+  --solid-fg: #FFFFFF;
+  --solid-hover: #323236;
+  --accent: #007AFF;
+  --ok: #248A3D;
+  --danger: #D70015;
+  --switch-off: rgba(0, 0, 0, 0.14);
+  --switch-on: #1D1D1F;
+  --switch-knob-on: #FFFFFF;
+  --user-bubble: #FFFFFF;
+  --scroll-fade-top: linear-gradient(to bottom, #F5F5F7 0%, rgba(245, 245, 247, 0.78) 55%, rgba(245, 245, 247, 0) 100%);
+  --scroll-fade-bot: linear-gradient(to top, #F5F5F7 0%, rgba(245, 245, 247, 0.82) 55%, rgba(245, 245, 247, 0) 100%);
+}
+
+/* ── Floating Liquid Glass Material (Control Layer ONLY — max 2 live per viewport) ── */
+.hig-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-rim);
+  transform: translate3d(0, 0, 0);
+}
+
+.hig-glass-popover {
+  background: var(--glass-bg-popover);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-rim);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Specular micro-capsule housing for Apple-style hierarchical icons */
+.icon-cap {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--icon-cap-bg);
+  box-shadow: var(--icon-cap-rim);
+  flex-shrink: 0;
+  color: var(--text-2);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.icon-cap svg {
+  width: 17px;
+  height: 17px;
+}
+.nav-item.active .icon-cap {
+  background: var(--icon-cap-bg-active);
+  color: var(--text);
+}
+
+/* Tactile gel-press highlight (GPU transform/opacity driven by fluid.js) */
+.hig-pressable {
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+.hig-pressable[data-pressed="1"] {
+  box-shadow: var(--glass-rim-bright);
+  filter: brightness(1.12);
+}
+
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
